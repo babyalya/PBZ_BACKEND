@@ -30,6 +30,12 @@ router.register(
     basename="service",
 )
 
+router.register(
+    r"atms",
+    ATMViewSet,
+    basename="atm"
+)
+
 # URL patterns
 urlpatterns = [
     # Customer Authentication

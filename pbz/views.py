@@ -17,6 +17,7 @@ from .models import (
     Branch,
     Service,
     Customer,
+    ATM,
 )
 
 from .serializers import (
@@ -29,6 +30,7 @@ from .serializers import (
     CustomerLogoutResponseSerializer,
     AdminLoginSerializer,
     AdminLoginResponseSerializer,
+    ATMSerializer,
 )
 
 
@@ -350,3 +352,41 @@ class AdminLoginView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+
+# ============================================================
+@extend_schema_view(
+    list=extend_schema(
+        tags=["ATMs"],
+        summary="List all standalone PBZ ATMs",
+    ),
+
+    retrieve=extend_schema(
+        tags=["ATMs"],
+        summary="Get ATM details by ID",
+    ),
+
+    create=extend_schema(
+        tags=["ATMs"],
+        summary="Create a standalone PBZ ATM",
+    ),
+
+    update=extend_schema(
+        tags=["ATMs"],
+        summary="Update a standalone PBZ ATM",
+    ),
+
+    partial_update=extend_schema(
+        tags=["ATMs"],
+        summary="Partially update a standalone PBZ ATM",
+    ),
+
+    destroy=extend_schema(
+        tags=["ATMs"],
+        summary="Delete a standalone PBZ ATM",
+    ),
+)
+class ATMViewSet(viewsets.ModelViewSet):
+    queryset = ATM.objects.all()
+    serializer_class = ATMSerializer

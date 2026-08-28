@@ -1,7 +1,7 @@
 from django.contrib.auth import authenticate
 from rest_framework import serializers
 
-from .models import Category, Branch, Service, Customer
+from .models import Category, Branch, Service, Customer, ATM
 
 
 # ============================================================
@@ -218,3 +218,25 @@ class AdminLoginResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
     token = serializers.CharField()
     user = AdminUserSerializer()
+
+
+
+
+class ATMSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ATM
+
+        fields = [
+            "id",
+            "atm_name",
+            "address",
+            "latitude",
+            "longitude",
+            "atm_status",
+            "opening_hours",
+            "description",
+        ]
+
+        read_only_fields = [
+            "id"
+        ]
