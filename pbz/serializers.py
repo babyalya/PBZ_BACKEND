@@ -159,3 +159,62 @@ class CustomerLoginResponseSerializer(serializers.Serializer):
 
 class CustomerLogoutResponseSerializer(serializers.Serializer):
     message = serializers.CharField()
+
+
+
+class AdminLoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+
+    password = serializers.CharField(
+        write_only=True,
+        style={"input_type": "password"},
+    )
+
+    def validate(self, data):
+        username = data.get("username", "").strip()
+        password = data.get("password", "")
+
+        if not username or not password:
+            raise serializers.ValidationError(
+                "Username and password are required."
+            )
+
+        user = authenticate(
+            username=username,
+            password=password,
+        )
+
+        if user is None:
+            raise serializers.ValidationError(
+                "Incorrect username or password."
+            )
+
+        if not user.is_active:
+            raise serializers.ValidationError(
+                "This account has been disabled."
+            )
+
+        if not (user.is_staff or user.is_superuser):
+            raise serializers.ValidationError(
+                "Administrator access is required."
+            )
+
+        data["user"] = user
+
+        return data
+
+
+class AdminUserSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    username = serializers.CharField()
+    first_name = serializers.CharField()
+    last_name = serializers.CharField()
+    email = serializers.EmailField()
+    is_staff = serializers.BooleanField()
+    is_superuser = serializers.BooleanField()
+
+
+class AdminLoginResponseSerializer(serializers.Serializer):
+    message = serializers.CharField()
+    token = serializers.CharField()
+    user = AdminUserSerializer()

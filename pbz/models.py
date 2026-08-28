@@ -32,12 +32,15 @@ class Branch(models.Model):
 
 class Service(models.Model):
     service_name = models.CharField(max_length=100)
-    description = models.TextField(blank=True, null=True)
 
-    branch = models.ForeignKey(
+    description = models.TextField(
+        blank=True,
+        null=True
+    )
+
+    branches = models.ManyToManyField(
         Branch,
-        on_delete=models.CASCADE,
-        related_name='services'
+        related_name="services"
     )
 
     def __str__(self):

@@ -27,6 +27,8 @@ from .serializers import (
     CustomerLoginSerializer,
     CustomerLoginResponseSerializer,
     CustomerLogoutResponseSerializer,
+    AdminLoginSerializer,
+    AdminLoginResponseSerializer,
 )
 
 
@@ -297,6 +299,54 @@ class CustomerLogoutView(APIView):
         return Response(
             {
                 "message": "Logout successful."
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class AdminLoginView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    @extend_schema(
+        tags=["Authentication"],
+        summary="Admin login",
+        description=(
+            "Login endpoint for staff and superuser accounts only."
+        ),
+        request=AdminLoginSerializer,
+        responses={
+            200: AdminLoginResponseSerializer,
+        },
+    )
+    def post(self, request):
+        serializer = AdminLoginSerializer(
+            data=request.data
+        )
+
+        serializer.is_valid(
+            raise_exception=True
+        )
+
+        user = serializer.validated_data["user"]
+
+        token, _ = Token.objects.get_or_create(
+            user=user
+        )
+
+        return Response(
+            {
+                "message": "Login successful",
+                "token": token.key,
+                "user": {
+                    "id": user.id,
+                    "username": user.username,
+                    "first_name": user.first_name,
+                    "last_name": user.last_name,
+                    "email": user.email,
+                    "is_staff": user.is_staff,
+                    "is_superuser": user.is_superuser,
+                },
             },
             status=status.HTTP_200_OK,
         )

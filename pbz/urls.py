@@ -43,6 +43,11 @@ urlpatterns = [
         CustomerLogoutView.as_view(),
         name="customer-logout",
     ),
+    path(
+        "admin/login/",
+        AdminLoginView.as_view(),
+        name="admin-login",
+    ),
 
     # API endpoints
     path("", include(router.urls)),
